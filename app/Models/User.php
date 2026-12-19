@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class User extends Authenticable 
 {
     
-      protected $Fillable=[
+      protected $fillable =[
         'name',
         'email',
         'password',

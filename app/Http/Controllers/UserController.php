@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Role;
 use App\Models\User;
+use Auth;
 use Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
@@ -15,6 +16,18 @@ class UserController extends Controller
         $users=User::with('role')->latest()->get();
         return view('users.index',compact('users'));
    }
+
+   public function edit($id){
+     $user=User::findOrFail($id);
+     $role=Role::all();
+     return view('users.edit',compact('user','role'));
+   }
+
+   public function update( Request $request, $id){
+      
+   }
+
+
 
    //display create user form
    public function create(){
